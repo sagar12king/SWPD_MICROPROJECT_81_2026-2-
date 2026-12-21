@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - CineBook</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* === ABOUT PAGE PREMIUM UPGRADE === */
+    .about-page {
+      padding: 36px 0 60px;
+    }
+
+    /* Hero Header */
+    .about-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 71, 87, 0.2), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(46, 213, 115, 0.14), transparent 45%),
+        linear-gradient(135deg, #141722 0%, #0e1118 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 71, 87, 0.15);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 71, 87, 0.4);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .about-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .about-hero p.lead {
+      color: #a9b3c4;
+      max-width: 780px;
+      line-height: 1.65;
+      margin: 0 0 26px;
+      font-size: 0.98rem;
+    }
+
+    /* Info Table inside Hero */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      background: rgba(9, 11, 16, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .info-box small {
+      display: block;
+      color: #8b95a8;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-box strong {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    /* Section Titles */
+    .sec-head {
+      margin: 38px 0 18px;
+    }
+
+    .sec-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+    }
+
+    .sec-head p {
+      margin: 0;
+      color: #8b95a8;
+      font-size: 0.92rem;
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .t-card {
+      position: relative;
+      background: #141720;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .t-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Special highlight for Card 1 (Sagar - Group Leader) */
+    .t-card.leader {
+      background: linear-gradient(180deg, rgba(46, 213, 115, 0.09) 0%, #141720 65%);
+      border-color: rgba(46, 213, 115, 0.45);
+      box-shadow: 0 12px 35px rgba(46, 213, 115, 0.12);
+    }
+
+    .leader-pill {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2ed573;
+      color: #06210f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .t-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .av-green {
+      background: linear-gradient(135deg, #2ed573, #17a34a);
+      box-shadow: 0 0 22px rgba(46, 213, 115, 0.35);
+    }
+
+    .av-orange {
+      background: linear-gradient(135deg, #ffa502, #e67e22);
+      box-shadow: 0 0 20px rgba(255, 165, 2, 0.25);
+    }
+
+    .av-red {
+      background: linear-gradient(135deg, #ff4757, #c0392b);
+      box-shadow: 0 0 20px rgba(255, 71, 87, 0.25);
+    }
+
+    .t-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      letter-spacing: 0.3px;
+    }
+
+    .t-role {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .t-desc {
+      font-size: 0.85rem;
+      color: #9aa3b2;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .t-enroll {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    /* Technologies Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .tech-card {
+      background: #141720;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .tech-card:hover {
+      border-color: rgba(255, 71, 87, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .tech-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .tech-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #9aa3b2;
+      line-height: 1.5;
+    }
+
+    /* Two-column Features + Flow */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .panel {
+      background: #141720;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .feat-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .feat-list li::before {
+      content: "✔";
+      color: #2ed573;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .flow-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: monospace;
+      color: #e2e8f0;
+    }
+
+    .flow-arrow {
+      color: #ff4757;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body data-page="about">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="index.html">Cine<span>Book</span></a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <nav id="menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#now">Now Showing</a>
+        <a href="index.html#soon">Coming Soon</a>
+        <a href="ticket.html">My Ticket</a>
+        <a class="on" href="about.html">About</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap about-page">
+    <!-- Hero Project Overview -->
+    <section class="about-hero">
+      <span class="about-badge">SWPD Microproject • 2026</span>
+      <h1>CineBook: Movie Ticket Booking Website</h1>
+      <p class="lead">
+        CineBook is a cinematic static web application that simulates a complete online movie ticket booking experience.
+        Users start with a simulated WhatsApp OTP login, pick a gaming avatar, browse movies, select a theatre and
+        showtime,
+        choose seats interactively, pay via a UPI QR screen, and generate a printable e-ticket — powered entirely in the
+        browser
+        using <b>HTML5, CSS3, Vanilla JavaScript</b> and <b>localStorage</b>.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <small>Subject</small>
+          <strong>SWPD (Software Dev. &amp; Web Page Designing)</strong>
+        </div>
+        <div class="info-box">
+          <small>College</small>
+          <strong>Tapi Diploma Engineering College, Surat</strong>
+        </div>
+        <div class="info-box">
+          <small>Group No.</small>
+          <strong class="placeholder">[Enter Group Number]</strong>
+        </div>
+        <div class="info-box">
+          <small>Subject Faculty</small>
+          <strong class="placeholder">[Enter Faculty Name]</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Team -->
+    <div class="sec-head">
+      <h2>Our Team</h2>
+      <p>Group members, assigned roles and enrollment numbers</p>
+    </div>
+
+    <section class="team-grid">
+      <!-- Member 1: Sagar (Highlighted Leader) -->
+      <div class="t-card leader">
+        <span class="leader-pill">Lead Developer</span>
+        <div class="t-avatar av-green">1</div>
+        <h3>SAGAR J. NAVSARIWALA</h3>
+        <p class="t-role" style="color: #2ed573;">Group Leader &amp; Lead Developer</p>
+        <p class="t-desc">HTML5, CSS3, JavaScript, Login Flow, UI/UX &amp; Complete System Logic</p>
+        <span class="t-enroll">Enrollment No: <span class="placeholder">DUMMY NO. 81</span></span>
+      </div>
+
+      <!-- Member 2: Keshav -->
+      <div class="t-card">
+        <div class="t-avatar av-orange">2</div>
+        <h3>KESHAV S. CHHITE</h3>
+        <p class="t-role" style="color: #ffa502;">Documentation &amp; Research</p>
+        <p class="t-desc">Movie Data, Content Structuring &amp; PowerPoint Presentation</p>
+        <span class="t-enroll">Enrollment No: <span class="placeholder">DUMMY NO. 92</span></span>
+      </div>
+
+      <!-- Member 3: Pratham -->
+      <div class="t-card">
+        <div class="t-avatar av-red">3</div>
+        <h3>PRATHAM D. GOHIL</h3>
+        <p class="t-role" style="color: #ff4757;">Testing &amp; Media Assets</p>
+        <p class="t-desc">Poster Collection, UI Testing &amp; Project Screenshots</p>
+        <span class="t-enroll">Enrollment No: <span class="placeholder">DUMMY NO. 75</span></span>
+      </div>
+    </section>
+
+    <!-- Technologies Used -->
+    <div class="sec-head">
+      <h2>Technologies Used</h2>
+      <p>Core web technologies powering CineBook</p>
+    </div>
+
+    <section class="tech-grid">
+      <div class="tech-card">
+        <h3>HTML5</h3>
+        <p>Semantic structure across all interconnected pages (Login, Home, Details, Seats, Checkout, Ticket, About).
+        </p>
+      </div>
+      <div class="tech-card">
+        <h3>CSS3</h3>
+        <p>Modern dark glassmorphism theme, responsive grids, flexbox layouts, hover effects &amp; smooth animations.
+        </p>
+      </div>
+      <div class="tech-card">
+        <h3>Vanilla JavaScript</h3>
+        <p>Simulated WhatsApp OTP login, live search &amp; filters, seat selection, price math &amp; canvas QR/barcode
+          generation.</p>
+      </div>
+      <div class="tech-card">
+        <h3>localStorage / sessionStorage</h3>
+        <p>Persists logged-in profile, selected gaming avatar, booked seats, and final e-ticket data in the browser.</p>
+      </div>
+    </section>
+
+    <!-- Features & Page Flow -->
+    <section class="two-col">
+      <div class="panel">
+        <h3>Key Website Features</h3>
+        <ul class="feat-list">
+          <li>Split-screen cinematic Login with simulated WhatsApp OTP &amp; gaming avatars</li>
+          <li>Navbar Profile Dropdown with masked mobile number &amp; Logout</li>
+          <li>Real-time search, language filter chips &amp; genre dropdown</li>
+          <li>Interactive Silver, Gold &amp; Recliner seat selection layout</li>
+          <li>Simulated UPI QR payment screen with 5-minute countdown timer</li>
+          <li>Printable e-ticket with unique Booking ID, QR code &amp; barcode</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>How the Pages Connect</h3>
+        <div class="flow-steps">
+          <span class="flow-pill">login.html</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-pill">index.html</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-pill">movie-details.html</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-pill">seats.html</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-pill">checkout.html</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-pill">ticket.html</span>
+        </div>
+        <p class="muted small" style="margin-top: 16px; line-height: 1.55;">
+          Every step passes data smoothly using browser storage (`cinebookUser`, `selectedMovie`, `booking`,
+          `bookedShows`, `lastTicket`), so refreshing the page never loses your current booking.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>CineBook • SWPD Microproject • Tapi Diploma Engineering College, Surat</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

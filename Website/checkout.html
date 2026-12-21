@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - CineBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="checkout">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="index.html">Cine<span>Book</span></a>
+      <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+      <nav id="menu">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#now">Now Showing</a>
+        <a href="index.html#soon">Coming Soon</a>
+        <a href="ticket.html">My Ticket</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-title">
+      <h1>Payment</h1>
+      <ol class="steps">
+        <li>1. Choose show</li>
+        <li>2. Select seats</li>
+        <li class="on">3. Payment</li>
+        <li>4. E-ticket</li>
+      </ol>
+    </div>
+    <div class="two">
+      <div>
+        <section class="panel sum" style="margin-bottom:22px">
+          <h3>Order summary</h3>
+          <div class="row"><span>Movie</span><span id="oMovie"></span></div>
+          <div class="row"><span>Theatre</span><span id="oTheatre"></span></div>
+          <div class="row"><span>Date and time</span><span id="oWhen"></span></div>
+          <div class="row"><span>Seats</span><span id="oSeats"></span></div>
+          <div class="row"><span>Tickets (<b id="oCount"></b>)</span><span id="oSub"></span></div>
+          <div class="row"><span>Convenience fee</span><span id="oFee"></span></div>
+          <div class="row total"><span>Amount payable</span><span id="oTotal"></span></div>
+        </section>
+        <section class="panel">
+          <h3 style="margin-bottom:12px">Your details</h3>
+          <div class="field"><label for="name">Full name</label><input id="name" type="text"
+              placeholder="e.g. Riya Patel"><span class="err" id="eName"></span></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email"
+              placeholder="you@example.com"><span class="err" id="eEmail"></span></div>
+          <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" maxlength="10"
+              placeholder="10-digit number"><span class="err" id="ePhone"></span></div>
+        </section>
+      </div>
+
+      <section class="panel qrbox">
+        <h3>Pay with UPI</h3>
+        <p class="muted small">Open any UPI app and scan this QR code</p>
+        <div class="qrframe" id="qrframe"><canvas id="qr"></canvas></div>
+        <div class="upi-apps"><span>Google Pay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span></div>
+        <div class="upi-id">UPI ID: cinebook@upi</div>
+        <p>Pay <b id="qAmt"></b> &nbsp;|&nbsp; Expires in <span class="timer" id="timer">05:00</span></p>
+        <button class="btn btn-ghost" id="renew" style="display:none;margin-top:12px">Generate new QR</button>
+        <button class="btn btn-block" id="paid" style="margin-top:16px">I have paid, confirm booking</button>
+        <p class="muted small" style="margin-top:10px">This is a demo. No real money is charged.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal hide" id="proc">
+    <div class="modal-box center">
+      <div class="spinner"></div>
+      <p>Verifying your payment...</p>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="wrap">CineBook &copy; 2026 &mdash; SWPD Microproject, Group No: 81 &nbsp;|&nbsp; Demo project: no real
+      payments or bookings.</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>

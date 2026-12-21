@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select Seats - CineBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="seats">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="index.html">Cine<span>Book</span></a>
+      <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+      <nav id="menu">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#now">Now Showing</a>
+        <a href="index.html#soon">Coming Soon</a>
+        <a href="ticket.html">My Ticket</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-title">
+      <h1 id="seatTitle">Select your seats</h1>
+      <p class="muted" id="seatSub"></p>
+      <ol class="steps">
+        <li>1. Choose show</li>
+        <li class="on">2. Select seats</li>
+        <li>3. Payment</li>
+        <li>4. E-ticket</li>
+      </ol>
+    </div>
+    <div class="layout">
+      <section class="panel">
+        <div class="screen-bar"></div>
+        <p class="screen-lbl">All eyes this way, the screen is here</p>
+        <div class="seatmap" id="seatmap"></div>
+        <div class="legend">
+          <span><i></i>Available</span><span><i class="rc"></i>Recliner</span>
+          <span><i class="sel"></i>Selected</span><span><i class="bk"></i>Sold</span>
+        </div>
+      </section>
+      <aside class="panel sum">
+        <h3>Booking summary</h3>
+        <div class="row"><span>Movie</span><span id="sMovie"></span></div>
+        <div class="row"><span>Theatre</span><span id="sTheatre"></span></div>
+        <div class="row"><span>Date and time</span><span id="sWhen"></span></div>
+        <div class="row"><span>Seats</span><span id="sSeats">None selected</span></div>
+        <div class="row"><span>Tickets</span><span id="sCount">0</span></div>
+        <div class="row total"><span>Ticket total</span><span id="sTotal">₹0</span></div>
+        <p class="price-list">Silver ₹200, Gold ₹300, Recliner ₹500 per seat. Maximum 8 seats. Convenience fee is added
+          at checkout.</p>
+        <button class="btn btn-block" id="proceed" disabled>Proceed to payment</button>
+        <a class="btn btn-ghost btn-block" style="margin-top:10px" href="movie-details.html">Change showtime</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap">CineBook &copy; 2026 &mdash; SWPD Microproject, Group No: 81 &nbsp;|&nbsp; Demo project: no real
+      payments or bookings.</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | CineBook</title>
+    <style>
+        /* ===== 1. Theme and base ===== */
+        :root {
+            --red: #ff4757;
+            --green: #25d366;
+            --tint: #e0913a;
+            --line: rgba(255, 255, 255, .14);
+            --mute: #a9a9bb;
+            color-scheme: dark
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: #07070c;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px
+        }
+
+        h1,
+        h2,
+        .brand {
+            font-family: Bahnschrift, "Arial Narrow", system-ui, sans-serif
+        }
+
+        /* ===== 2. Blurred backdrop (one layer per movie, crossfaded) ===== */
+        .bg {
+            position: fixed;
+            inset: -70px;
+            background: center/cover;
+            filter: blur(30px) brightness(.32) saturate(1.25);
+            opacity: 0;
+            transition: opacity .8s
+        }
+
+        .bg.on {
+            opacity: 1
+        }
+
+        /* ===== 3. Split layout ===== */
+        main {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            min-height: 100vh
+        }
+
+        .show {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+            padding: 28px 6vw
+        }
+
+        /* dark gradient that melts the left side into the right */
+        .show::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 35%, rgba(7, 7, 12, .75));
+            pointer-events: none
+        }
+
+        .show>* {
+            position: relative
+        }
+
+        .brand {
+            position: absolute !important;
+            top: 22px;
+            left: 6vw;
+            font-size: 26px;
+            font-weight: 700
+        }
+
+        .frame {
+            position: relative;
+            width: min(340px, 100%, 36vh);
+            aspect-ratio: 2/3;
+            margin-top: 36px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--tint);
+            box-shadow: -18px 26px 50px #000c, 0 0 60px -8px var(--tint);
+            transform: perspective(900px) rotateY(7deg);
+            transition: box-shadow .8s, border-color .8s
+        }
+
+        .frame img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .7s
+        }
+
+        .frame img.on {
+            opacity: 1;
+            animation: kenburns 6s ease-out forwards
+        }
+
+        @keyframes kenburns {
+            to {
+                transform: scale(1.09)
+            }
+        }
+
+        .info.enter {
+            animation: up .5s ease
+        }
+
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--red);
+            border-radius: 5px;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        h1 {
+            font-size: clamp(28px, 3.4vw, 46px);
+            line-height: 1.1;
+            margin: 8px 0 2px
+        }
+
+        .meta {
+            color: #d3d3de
+        }
+
+        /* ===== 4. Story-style progress bars ===== */
+        .bars {
+            display: flex;
+            gap: 6px;
+            max-width: 520px
+        }
+
+        .bar {
+            flex: 1;
+            background: none;
+            border: 0;
+            padding: 8px 0
+        }
+
+        .bar i {
+            display: block;
+            height: 4px;
+            border-radius: 4px;
+            background: #ffffff38;
+            overflow: hidden
+        }
+
+        .bar b {
+            display: block;
+            height: 100%;
+            background: #fff;
+            transform-origin: left;
+            transform: scaleX(0)
+        }
+
+        .bar.done b {
+            transform: scaleX(1)
+        }
+
+        .bar.on b {
+            animation: fill 5s linear forwards
+        }
+
+        @keyframes fill {
+            to {
+                transform: scaleX(1)
+            }
+        }
+
+        .show.paused .bar b,
+        .show.paused .frame img {
+            animation-play-state: paused
+        }
+
+        /* ===== 5. Glass login card ===== */
+        .side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px
+        }
+
+        .card {
+            width: 100%;
+            max-width: 430px;
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(18, 18, 30, .55);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--line);
+            box-shadow: inset 0 1px 0 #ffffff26, 0 0 70px -20px var(--red), 0 30px 60px #0009
+        }
+
+        .steps {
+            position: relative;
+            overflow: hidden;
+            margin: -6px;
+            padding: 6px
+        }
+
+        /* Steps slide + fade: hidden ones wait on the right, finished ones move left */
+        .step {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(60px);
+            transition: .4s
+        }
+
+        .step.past {
+            transform: translateX(-60px)
+        }
+
+        .step.on {
+            position: relative;
+            top: 0;
+            left: 0;
+            right: 0;
+            opacity: 1;
+            visibility: visible;
+            transform: none
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 4px
+        }
+
+        .sub {
+            color: var(--mute);
+            font-size: 14px;
+            margin-bottom: 20px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin: 14px 0 6px
+        }
+
+        .field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #0006;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0 14px;
+            transition: .25s
+        }
+
+        .field input {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: 0;
+            outline: 0;
+            padding: 13px 0
+        }
+
+        .field.phone:focus-within {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #25d36633, 0 0 18px #25d36666
+        }
+
+        .field:not(.phone):focus-within,
+        .otp input:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px #ff475733, 0 0 18px #ff475766;
+            outline: 0
+        }
+
+        .err {
+            color: #ff8b94;
+            font-size: 13px;
+            min-height: 20px;
+            margin-top: 4px
+        }
+
+        .btn {
+            width: 100%;
+            border: 0;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 700;
+            margin-top: 8px;
+            background: var(--red);
+            transition: .25s
+        }
+
+        .btn.wa {
+            background: var(--green);
+            color: #04210f
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px -6px var(--red)
+        }
+
+        .btn.wa:hover {
+            box-shadow: 0 10px 26px -6px var(--green)
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            border: 1px solid #25d36666;
+            border-radius: 20px;
+            padding: 4px 12px;
+            margin-bottom: 12px
+        }
+
+        .badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 1.5s infinite
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 #25d366aa
+            }
+
+            100% {
+                box-shadow: 0 0 0 9px #25d36600
+            }
+        }
+
+        .otp {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px
+        }
+
+        .otp input {
+            width: 100%;
+            min-width: 0;
+            height: 52px;
+            text-align: center;
+            font-size: 22px;
+            background: #0006;
+            border: 1px solid var(--line);
+            border-radius: 10px
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            font-size: 14px
+        }
+
+        .link {
+            background: none;
+            border: 0;
+            color: #fff;
+            text-decoration: underline
+        }
+
+        .link:disabled {
+            color: var(--mute);
+            cursor: default;
+            text-decoration: none
+        }
+
+        /* ===== 6. Gaming avatars (3 x 2 grid) ===== */
+        .avatars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .av {
+            position: relative;
+            background: #0007;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 4px;
+            font-size: 12px;
+            transition: .25s
+        }
+
+        .av img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 9px
+        }
+
+        .av:hover {
+            border-color: var(--red);
+            box-shadow: 0 0 18px var(--red)
+        }
+
+        .av.sel {
+            transform: scale(1.06);
+            border-color: var(--green);
+            box-shadow: 0 0 22px var(--green)
+        }
+
+        .av.sel::after {
+            content: "✓";
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #04210f;
+            font-weight: 900;
+            line-height: 22px
+        }
+
+        /* ===== 7. Simulated WhatsApp toast (top-left) ===== */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 5;
+            width: min(310px, calc(100% - 32px));
+            background: #10251d;
+            border: 1px solid var(--green);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 14px;
+            box-shadow: 0 12px 30px #000a;
+            transform: translateX(-120%);
+            visibility: hidden;
+            transition: .4s
+        }
+
+        .toast.on {
+            transform: none;
+            visibility: visible
+        }
+
+        .toast strong {
+            font-size: 20px;
+            letter-spacing: 3px
+        }
+
+        .toast button {
+            margin: 8px 8px 0 0;
+            border: 1px solid var(--line);
+            background: #ffffff14;
+            border-radius: 8px;
+            padding: 5px 10px
+        }
+
+        /* ===== 8. Responsive and reduced motion ===== */
+        @media(max-width:900px) {
+            main {
+                grid-template-columns: 1fr
+            }
+
+            /* visibility (not display:none) keeps the slideshow timer running */
+            .show {
+                position: absolute;
+                visibility: hidden;
+                pointer-events: none
+            }
+
+            .side {
+                padding: 20px 14px;
+                min-height: 100vh
+            }
+
+            .card {
+                padding: 24px 20px
+            }
+
+            body.toasting .side {
+                padding-top: 160px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .frame img.on,
+            .info.enter,
+            .badge::before {
+                animation: none
+            }
+
+            .step,
+            .toast {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="backdrop"></div>
+
+    <main>
+        <!-- LEFT: movie showcase -->
+        <section class="show" id="show" aria-label="Featured movies">
+            <div class="brand">CineBook</div>
+            <div class="frame" id="frame"></div>
+            <div class="info" id="info">
+                <span class="tag" id="tag"></span>
+                <h1 id="title"></h1>
+                <p class="meta" id="meta"></p>
+            </div>
+            <div class="bars" id="bars"></div>
+        </section>
+
+        <!-- RIGHT: three-step login -->
+        <section class="side">
+            <div class="card">
+                <div class="steps">
+
+                    <form class="step on" novalidate id="step1">
+                        <h2>Log in to CineBook</h2>
+                        <p class="sub">We’ll send a one-time code to your WhatsApp.</p>
+                        <label for="phone">Mobile number</label>
+                        <div class="field phone"><span>+91</span><input id="phone" type="tel" inputmode="numeric"
+                                maxlength="10" placeholder="10-digit number" autocomplete="tel-national"></div>
+                        <p class="err" id="errPhone" role="alert"></p>
+                        <button class="btn wa">Send OTP on WhatsApp</button>
+                    </form>
+
+                    <form class="step" novalidate id="step2">
+                        <div class="badge">WhatsApp OTP</div>
+                        <h2>Enter your code</h2>
+                        <p class="sub">Sent to +91 <span id="sentTo"></span></p>
+                        <div class="otp" id="otp"></div>
+                        <p class="err" id="errOtp" role="alert"></p>
+                        <button class="btn">Verify OTP</button>
+                        <div class="row">
+                            <button type="button" class="link" id="change">Change number</button>
+                            <button type="button" class="link" id="resend" disabled></button>
+                        </div>
+                    </form>
+
+                    <form class="step" novalidate id="step3">
+                        <h2>Set up your profile</h2>
+                        <p class="sub">Choose your character.</p>
+                        <div class="avatars" id="avatars"></div>
+                        <label for="fullName">Full name</label>
+                        <div class="field"><input id="fullName" autocomplete="name" placeholder="Your name"></div>
+                        <p class="err" id="errName" role="alert"></p>
+                        <label for="email">Email address</label>
+                        <div class="field"><input id="email" type="email" autocomplete="email"
+                                placeholder="you@example.com"></div>
+                        <p class="err" id="errEmail" role="alert"></p>
+                        <button class="btn">Continue to Movies</button>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status">
+        <div>WhatsApp (simulated) · CineBook</div>
+        <div>Your OTP is <strong id="code"></strong></div>
+        <button type="button" id="autofill">Auto-fill OTP</button>
+        <button type="button" id="copy">Copy</button>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const svgURI = svg => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+
+        /* ---------- A. Movie slideshow ---------- */
+        // [title, details, tag, poster file, glow colour]
+        const MOVIES = [
+            ["Ramayana", "Drama • Hindi • Coming Soon", "Featured", "ramayana", "#e0913a"],
+            ["Dune: Part Two", "Adventure • English • 2h 46m", "Now Showing", "dune2", "#d9772b"],
+            ["Inception", "Sci-Fi • English • 2h 28m", "Now Showing", "inception", "#3d8bd4"],
+            ["John Wick: Chapter 4", "Action • English • 2h 49m", "Now Showing", "john-wick4", "#c2378f"],
+            ["Jawan", "Action • Hindi • 2h 49m", "Now Showing", "jawan", "#d63a3a"],
+            ["Avengers: Doomsday", "Action • English • Coming Soon", "Coming Soon", "avengers-doomsday", "#2fbf71"]
+        ];
+        let current = 0;
+
+        const slides = MOVIES.map(([title, , , file, tint], i) => {
+            const bg = document.createElement("div");
+            bg.className = "bg";
+            $("backdrop").appendChild(bg);
+
+            const img = new Image();
+            img.alt = title + " poster";
+            img.onload = () => bg.style.backgroundImage = `url("${img.src}")`;
+            img.onerror = () => {               // placeholder if a poster file is missing
+                img.onerror = null;
+                img.src = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><rect width="400" height="600" fill="${tint}"/><text x="200" y="300" font-family="Arial" font-size="28" fill="#fff" text-anchor="middle">${title}</text></svg>`);
+            };
+            img.src = `images/${file}.jpg`;
+            $("frame").appendChild(img);
+
+            const bar = document.createElement("button");
+            bar.className = "bar";
+            bar.type = "button";
+            bar.setAttribute("aria-label", "Show " + title);
+            bar.innerHTML = "<i><b></b></i>";
+            bar.onclick = () => goTo(i);
+            // The CSS animation IS the timer: when the bar is full, move on
+            bar.addEventListener("animationend", () => goTo((current + 1) % MOVIES.length));
+            $("bars").appendChild(bar);
+            return { bg, img, bar };
+        });
+
+        function goTo(i) {
+            current = i;
+            slides.forEach((s, n) => {
+                s.bg.classList.toggle("on", n === i);
+                s.img.classList.toggle("on", n === i);
+                s.bar.classList.remove("on");
+                s.bar.classList.toggle("done", n < i);
+            });
+            void $("bars").offsetWidth;         // force reflow so animations restart
+            slides[i].bar.classList.add("on");
+
+            const [title, meta, tag, , tint] = MOVIES[i];
+            $("title").textContent = title;
+            $("meta").textContent = meta;
+            $("tag").textContent = tag;
+            document.documentElement.style.setProperty("--tint", tint);
+            $("info").classList.remove("enter");
+            void $("info").offsetWidth;
+            $("info").classList.add("enter");
+        }
+        $("show").onmouseenter = () => $("show").classList.add("paused");
+        $("show").onmouseleave = () => $("show").classList.remove("paused");
+        goTo(0);
+
+        /* ---------- B. Step navigation ---------- */
+        function showStep(num) {
+            [1, 2, 3].forEach(n => {
+                $("step" + n).classList.toggle("on", n === num);
+                $("step" + n).classList.toggle("past", n < num);
+            });
+        }
+
+        /* ---------- C. Step 1: mobile number ---------- */
+        let phone = "", otp = "", timer;
+
+        $("phone").oninput = e => e.target.value = e.target.value.replace(/\D/g, "");
+        $("step1").onsubmit = e => {
+            e.preventDefault();
+            const value = $("phone").value;
+            const ok = /^[6-9]\d{9}$/.test(value);
+            $("errPhone").textContent = ok ? "" : "Enter a 10-digit number starting with 6, 7, 8 or 9.";
+            if (!ok) return;
+            phone = value;
+            $("sentTo").textContent = phone;
+            showStep(2);
+            sendOtp();
+        };
+
+        /* ---------- D. Step 2: OTP ---------- */
+        const boxes = Array.from({ length: 6 }, (_, i) => {
+            const box = document.createElement("input");
+            box.inputMode = "numeric";
+            box.autocomplete = i ? "off" : "one-time-code";
+            box.setAttribute("aria-label", "OTP digit " + (i + 1));
+            $("otp").appendChild(box);
+            return box;
+        });
+
+        // Spread digits across boxes, starting at a given position
+        function fill(digits, start) {
+            [...digits].slice(0, 6 - start).forEach((d, k) => boxes[start + k].value = d);
+            boxes[Math.min(start + digits.length, 5)].focus();
+            if (boxes.every(b => b.value)) verify();
+        }
+        boxes.forEach((box, i) => {
+            box.onfocus = () => box.select();
+            box.oninput = () => {
+                const digits = box.value.replace(/\D/g, "");
+                box.value = "";
+                if (digits) fill(digits, i);                  // auto-advance
+            };
+            box.onkeydown = e => {
+                if (e.key === "Backspace" && !box.value && i > 0) {
+                    e.preventDefault();
+                    boxes[i - 1].value = "";
+                    boxes[i - 1].focus();
+                }
+            };
+            box.onpaste = e => {
+                e.preventDefault();
+                fill(e.clipboardData.getData("text").replace(/\D/g, ""), 0);
+            };
+        });
+
+        function sendOtp() {
+            otp = String(Math.floor(100000 + Math.random() * 900000));
+            $("code").textContent = otp;
+            $("toast").classList.add("on");
+            document.body.classList.add("toasting");
+            boxes.forEach(b => b.value = "");
+            $("errOtp").textContent = "";
+            setTimeout(() => boxes[0].focus(), 420);
+
+            let left = 30;                                  // resend countdown
+            clearInterval(timer);
+            const tick = () => {
+                $("resend").disabled = left > 0;
+                $("resend").textContent = left > 0 ? `Resend OTP in ${left}s` : "Resend OTP";
+                if (left-- <= 0) clearInterval(timer);
+            };
+            tick();
+            timer = setInterval(tick, 1000);
+        }
+        function closeOtp() {
+            clearInterval(timer);
+            $("toast").classList.remove("on");
+            document.body.classList.remove("toasting");
+        }
+        function verify() {
+            if (!otp) return;
+            if (boxes.map(b => b.value).join("") !== otp) {
+                $("errOtp").textContent = "That code doesn’t match. Check the message and try again.";
+                return;
+            }
+            otp = "";                                       // a code works only once
+            closeOtp();
+            showStep(3);
+        }
+        $("step2").onsubmit = e => { e.preventDefault(); verify(); };
+        $("resend").onclick = sendOtp;
+        $("change").onclick = () => { otp = ""; closeOtp(); showStep(1); };
+        $("autofill").onclick = () => fill(otp, 0);
+        $("copy").onclick = () => navigator.clipboard?.writeText(otp)
+            .then(() => $("copy").textContent = "Copied")
+            .catch(() => $("copy").textContent = "Copy failed");
+
+        /* ---------- E. Step 3: avatars and profile ---------- */
+        // [name, neon colour, headgear drawn over the face]
+        const HEROES = [
+            ["Phantom", "#8b5cf6", c => `<path d="M22 72Q14 12 50 10T78 72L66 66Q74 28 50 28T34 66Z" fill="#1c1533" stroke="${c}" stroke-width="2"/><path d="M38 45l9 3M62 45l-9 3" stroke="${c}" stroke-width="4"/>`],
+            ["Striker", "#ff4757", c => `<path d="M30 36L38 16l8 10 8-14 6 14 10-6-1 18Z" fill="${c}"/><path d="M28 48Q28 20 50 20t22 28" fill="none" stroke="#ddd" stroke-width="5"/><path d="M24 42h9v18h-9zM67 42h9v18h-9zM71 58Q68 70 54 68" fill="#222" stroke="${c}" stroke-width="2"/>`],
+            ["Shadow", "#25d366", c => `<path d="M29 42Q30 18 50 18t21 24Z M30 52h40L64 70 50 76 36 70Z" fill="#111" stroke="${c}" stroke-width="2"/><path d="M37 46l10 2M63 46l-10 2" stroke="${c}" stroke-width="3"/>`],
+            ["Valkyrie", "#ffc857", c => `<path d="M28 44Q28 16 50 16t22 28L50 34Z" fill="#cfd3e6"/><path d="M29 38L8 14l8 24-6 0 18 14ZM71 38L92 14l-8 24h6L72 52Z" fill="${c}"/><path d="M39 47h7M54 47h7" stroke="#222" stroke-width="3"/>`],
+            ["Nova", "#22d3ee", c => `<path d="M27 54Q20 16 50 16t23 38L66 34Q48 40 34 34Z" fill="#e14fa8"/><rect x="29" y="42" width="42" height="11" rx="5" fill="${c}"/>`],
+            ["Apex", "#ff7a18", c => `<path d="M28 58V36Q30 18 50 18t22 18v22L60 72H40Z" fill="#2b2f42"/><path d="M32 28L18 8l26 14M68 28L82 8 56 22" fill="${c}"/><path d="M34 44l16 6 16-6v8l-16 6-16-6Z" fill="${c}"/>`]
+        ];
+        const heroSVG = ([, c, gear]) => svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><radialGradient id="g"><stop stop-color="${c}" stop-opacity=".8"/><stop offset="1" stop-color="#0a0a14"/></radialGradient><rect width="100" height="100" fill="#0a0a14"/><rect width="100" height="100" fill="url(#g)"/><path d="M12 100Q18 72 50 72t38 28Z" fill="#171a2b" stroke="${c}" stroke-width="2"/><path d="M42 62h16v16H42z" fill="#b97f5f"/><ellipse cx="50" cy="48" rx="20" ry="23" fill="#d9a07a"/>${gear(c)}</svg>`);
+
+        let selected;
+        HEROES.forEach((hero, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "av";
+            const img = new Image();
+            img.alt = "";
+            img.onerror = () => { img.onerror = null; img.src = heroSVG(hero); };
+            img.src = `images/avatars/av${i + 1}.png`;
+            btn.append(img, hero[0]);
+            btn.onclick = () => {
+                selected?.classList.remove("sel");
+                selected?.setAttribute("aria-pressed", "false");
+                selected = btn;
+                btn.classList.add("sel");
+                btn.setAttribute("aria-pressed", "true");
+            };
+            $("avatars").appendChild(btn);
+            if (i === 0) btn.click();
+        });
+
+        $("step3").onsubmit = e => {
+            e.preventDefault();
+            const name = $("fullName").value.trim();
+            const email = $("email").value.trim();
+            const nameOk = name.length >= 3;
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            $("errName").textContent = nameOk ? "" : "Enter at least 3 characters.";
+            $("errEmail").textContent = emailOk ? "" : "Enter a valid email, like you@example.com.";
+            if (!nameOk || !emailOk) return;
+
+            const user = JSON.stringify({
+                name, email,
+                phone: "+91 " + phone,
+                avatar: selected.querySelector("img").getAttribute("src"),
+                loggedInAt: new Date().toLocaleString("en-IN")
+            });
+            localStorage.setItem("cinebookUser", user);
+            sessionStorage.setItem("cinebookUser", user);
+            localStorage.setItem("customer", JSON.stringify({ name, email, phone }));
+            location.href = "index.html";
+        };
+    </script>
+</body>
+
+</html>

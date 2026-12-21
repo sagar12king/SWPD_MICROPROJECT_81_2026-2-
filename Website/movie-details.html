@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Details - CineBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="details">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="index.html">Cine<span>Book</span></a>
+      <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+      <nav id="menu">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#now">Now Showing</a>
+        <a href="index.html#soon">Coming Soon</a>
+        <a href="ticket.html">My Ticket</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner" id="banner"></section>
+
+  <main class="wrap">
+    <div class="page-title">
+      <h1>Select date, theatre and showtime</h1>
+      <ol class="steps">
+        <li class="on">1. Choose show</li>
+        <li>2. Select seats</li>
+        <li>3. Payment</li>
+        <li>4. E-ticket</li>
+      </ol>
+    </div>
+    <section class="section" style="padding-top:10px">
+      <div class="dates" id="dates"></div>
+    </section>
+    <section class="section" id="shows"></section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">CineBook &copy; 2026 &mdash; SWPD Microproject, Group No: 81 &nbsp;|&nbsp; Demo project: no real
+      payments or bookings.</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>

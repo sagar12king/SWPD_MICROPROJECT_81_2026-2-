@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineBook - Book Movie Tickets Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="home">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="index.html">Cine<span>Book</span></a>
+      <button type="button" class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+      <nav id="menu">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#now">Now Showing</a>
+        <a href="index.html#soon">Coming Soon</a>
+        <a href="ticket.html">My Ticket</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER (filled by JS with a featured movie) -->
+  <section class="hero" id="hero">
+    <!-- position + z-index keep the text and buttons above any hero overlay/gradient -->
+    <div class="wrap hero-txt" style="position: relative; z-index: 5;">
+      <span class="tag">Featured</span>
+      <h1 id="heroTitle">Loading...</h1>
+      <p id="heroText"></p>
+      <button type="button" class="btn" id="heroBook">Book Tickets</button>
+      <button type="button" class="btn btn-ghost" id="heroTrailer">Watch Trailer</button>
+    </div>
+  </section>
+
+  <!-- SEARCH + FILTERS -->
+  <div class="wrap">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search movies by name..." aria-label="Search movies">
+      <div class="chips" id="langChips">
+        <button type="button" class="chip on" data-lang="All">All</button>
+        <button type="button" class="chip" data-lang="English">English</button>
+        <button type="button" class="chip" data-lang="Hindi">Hindi</button>
+      </div>
+      <select id="genre" aria-label="Filter by genre">
+        <option value="All">All genres</option>
+      </select>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="section" id="now">
+      <h2>Now Showing</h2>
+      <p class="sub">Pick a movie to see theatres and showtimes.</p>
+      <div class="grid" id="nowGrid"></div>
+    </section>
+    <section class="section" id="soon">
+      <h2>Coming Soon</h2>
+      <p class="sub">Booking opens closer to the release date.</p>
+      <div class="grid" id="soonGrid"></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">CineBook &copy; 2026 &mdash; SWPD Microproject, Group No: 81 &nbsp;|&nbsp; Demo project: no real
+      payments or bookings.</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
